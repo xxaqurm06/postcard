@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что но как?</title>
+    
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+
+    <!-- Главный контейнер для скролла -->
+    <div class="scroll-container">
+
+        <!-- Экран 1: Приветствие -->
+        <section class="page hero-page" id="page-1">
+            <div class="hero-content">
+                <h1 class="hero-title">Привет, Юля</h1>
+                <p class="hero-subtitle">Это поздравление от всех тех, кто тебя ценит и любит!</p>
+                
+                <!-- Анимированная подсказка для скролла -->
+                <div class="scroll-down-hint">
+                    <div class="arrow">↓</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 2: Карточки с поздравлениями -->
+        <section class="page cards-page" id="page-2">
+            <div class="container">
+                <h2 class="page-title">Соедини фото и поздравление!</h2>
+                <p class="game-progress" id="progress">Сопоставлено: 0 / 7</p>
+
+                <div class="game-board" id="gameBoard">
+                    <!-- Ряды с фото и текстами -->
+                    <div class="rows-wrapper">
+                        <div class="photos-row" id="photosRow"></div>
+                        <div class="texts-row" id="textsRow"></div>
+                    </div>
+
+                    <!-- Зона для собранных карточек -->
+                    <div class="collected-cards" id="collectedCards"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 3: История в фотографиях (Timeline) -->
+        <section class="page timeline-page" id="page-3">
+            <div class="container">
+                <h2 class="page-title">Давай посмотрим, как ты докатилась до жизни такой</h2>
+
+                <div class="timeline">
+                    <!-- Событие 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">1995 г.</div>
+                        <div class="timeline-content">
+                            <div class="timeline-image-wrapper">
+                                <img src="assets/images/gallery/childhood-1.jpg" alt="childhood-1.jpg" class="timeline-img">
+                            </div>
+                            <h3>Садик</h3>
+                        </div>
+                    </div>
+
+                    <!-- Событие 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">1998 г.</div>
+                        <div class="timeline-content">
+                            <div class="timeline-image-wrapper">
+                                <img src="assets/images/gallery/childhood-2.jpg" alt="childhood-2.jpg" class="timeline-img">
+                            </div>
+                            <h3>Младшая школа</h3>
+                        </div>
+                    </div>
+
+                    <!-- Событие 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2008 г.</div>
+                        <div class="timeline-content">
+                            <div class="timeline-image-wrapper">
+                                <img src="assets/images/gallery/childhood-3.jpg" alt="childhood-3.jpg" class="timeline-img">
+                            </div>
+                            <h3>Старшая школа</h3>
+                        </div>
+                    </div>
+
+                    <!-- Событие 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2016 г.</div>
+                        <div class="timeline-content">
+                            <div class="timeline-image-wrapper">
+                                <img src="assets/images/gallery/wedding.jpg" alt="wedding.jpg" class="timeline-img">
+                            </div>
+                            <h3>Свадьба</h3>
+                        </div>
+                    </div>
+
+                    <!-- Событие 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2026</div>
+                        <div class="timeline-content">
+                            <div class="timeline-image-wrapper">
+                                <img src="assets/images/gallery/present.jpg" alt="present.jpg" class="timeline-img">
+                            </div>
+                            <h3>Наши дни</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Подключение библиотеки конфетти -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Подключение скриптов -->
+    <script src="assets/js/effects.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/match-game.js"></script>
+</body>
+</html>

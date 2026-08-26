@@ -1,0 +1,383 @@
+/* ===== БАЗОВЫЕ НАСТРОЙКИ ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background-color: #fcf8f6;
+    overflow: hidden;
+}
+
+/* ===== КОНТЕЙНЕР СКРОЛЛА (все экраны) ===== */
+.scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+.scroll-container::-webkit-scrollbar-track {
+    background: #fdfbfb;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #f1b3bc;
+    border-radius: 4px;
+}
+.scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #e8637a;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ДЛЯ СТРАНИЦ ===== */
+.page {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    color: #e8637a;
+    margin-bottom: 10px;
+}
+
+/* ===== ЭКРАН 1: HERO ===== */
+.hero-page {
+    background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 70%, #fdfbfb 100%);
+    text-align: center;
+    color: #fff;
+}
+.hero-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+.hero-subtitle {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+.scroll-down-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+.scroll-down-hint .arrow {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+}
+
+/* ===== ЭКРАН 2: ИГРА ===== */
+.cards-page {
+    background: linear-gradient(180deg, #fdfbfb 0%, #ffffff 50%, #fff6f8 100%);
+    display: block;
+    padding: 40px 20px;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: visible;
+}
+
+.game-progress {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* ---- Игровая доска (БЕЗ СКРОЛЛА) ---- */
+.game-board {
+    position: relative;
+    overflow: visible;
+    max-height: none;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+}
+
+.photos-row,
+.texts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.photo-item {
+    flex: 0 0 auto;
+    width: 120px;
+    background: #fff;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+}
+.photo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.text-item {
+    flex: 0 0 auto;
+    width: 120px;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+    text-align: left;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.3;
+    word-wrap: break-word;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.text-item .author-name {
+    display: none;
+    font-weight: 700;
+    color: #e8637a;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+.text-item.matched .author-name {
+    display: block;
+}
+
+.photo-item.selected,
+.text-item.selected {
+    border-color: #f1b3bc;
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(232, 99, 122, 0.2);
+}
+
+.photo-item.matched,
+.text-item.matched {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.collected-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    padding: 15px 10px;
+    border-top: 2px dashed #f1b3bc;
+    margin-top: 10px;
+    min-height: 100px;
+}
+
+.collected-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    padding: 10px 14px 10px 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    border: 2px solid #4caf50;
+    animation: cardAppear 0.5s ease-out;
+    max-width: 280px;
+    width: auto;
+}
+.collected-card .card-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.collected-card .card-info {
+    display: flex;
+    flex-direction: column;
+}
+.collected-card .card-author {
+    font-weight: 700;
+    color: #e8637a;
+    font-size: 0.95rem;
+}
+.collected-card .card-text {
+    font-size: 0.8rem;
+    color: #555;
+    line-height: 1.3;
+}
+
+@keyframes cardAppear {
+    0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ===== ЭКРАН 3: ТАЙМЛАЙН ===== */
+.timeline-page {
+    background: linear-gradient(180deg, #fff6f8 0%, #ffeef2 100%);
+    display: block;
+    padding: 60px 20px;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: visible;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #f1b3bc;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    border-radius: 2px;
+}
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+.timeline-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background-color: #e8637a;
+    border: 4px solid #fff;
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+}
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -8px;
+}
+.timeline-date {
+    font-weight: 700;
+    color: #e8637a;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+.timeline-content {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+.timeline-image-wrapper {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #f8f8f8;
+}
+.timeline-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+.timeline-content h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+.timeline-content p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+@media screen and (max-width: 700px) {
+    .photo-item, .text-item {
+        width: 100px;
+    }
+    .collected-card {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .timeline::after {
+        left: 31px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        left: 0;
+        text-align: left;
+    }
+    .timeline-dot,
+    .timeline-item:nth-child(even) .timeline-dot {
+        left: 23px;
+    }
+}
